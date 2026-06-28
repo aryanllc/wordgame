@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="WordQuest - A premium word game hub with 1000+ practice sets, scrambled words, word sudoku, and more. Duolingo-inspired design.">
+<title>WordQuest — Ultimate Word Game Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CSS RESET & VARIABLES
+   ============================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-main:#131f24;
+  --bg-card:#1a2c35;
+  --bg-card-hover:#213640;
+  --bg-surface:#0d181d;
+  --green-primary:#58cc02;
+  --green-dark:#46a302;
+  --green-glow:rgba(88,204,2,.25);
+  --blue-primary:#1cb0f6;
+  --blue-dark:#1899d6;
+  --blue-glow:rgba(28,176,246,.25);
+  --purple-primary:#ce82ff;
+  --purple-dark:#a568cc;
+  --purple-glow:rgba(206,130,255,.25);
+  --orange-primary:#ff9600;
+  --orange-dark:#e08600;
+  --orange-glow:rgba(255,150,0,.25);
+  --red-primary:#ff4b4b;
+  --red-dark:#ea2b2b;
+  --red-glow:rgba(255,75,75,.25);
+  --yellow-primary:#ffc800;
+  --yellow-dark:#e0b000;
+  --yellow-glow:rgba(255,200,0,.25);
+  --pink-primary:#ff86d0;
+  --pink-dark:#e070b8;
+  --teal-primary:#00cd9c;
+  --teal-dark:#00a87d;
+  --pearl-primary:#e0e7ff;
+  --pearl-glow:rgba(224,231,255,.5);
+  --neon-cyan:#00fff7;
+  --neon-pink:#ff00e5;
+  --neon-green:#39ff14;
+  --neon-purple:#bf00ff;
+  --neon-orange:#ff6e00;
+  --text-primary:#ffffff;
+  --text-secondary:#afafbf;
+  --text-muted:#6b7280;
+  --border-color:#37464f;
+  --font-main:'Nunito',sans-serif;
+  --radius-sm:8px;
+  --radius-md:14px;
+  --radius-lg:18px;
+  --radius-xl:24px;
+  --shadow-raised:0 4px 0;
+  --shadow-pressed:0 2px 0;
+  --transition-fast:.15s ease;
+  --transition-med:.3s ease;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  font-family:var(--font-main);
+  background:var(--bg-main);
+  color:var(--text-primary);
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.5;
+}
+
+/* ---- Theme overrides applied via body class ---- */
+body.theme-ocean{--bg-main:#0a1628;--bg-card:#112240;--bg-card-hover:#1a3358;--bg-surface:#060f1f;--border-color:#1e3a5f;--green-primary:#00d4aa;--green-dark:#00a888;--blue-primary:#4fc3f7;--blue-dark:#0288d1}
+body.theme-sunset{--bg-main:#1a0a0a;--bg-card:#2d1515;--bg-card-hover:#3d2020;--bg-surface:#120808;--border-color:#5a2d2d;--green-primary:#ff8a65;--green-dark:#e64a19;--blue-primary:#ffab40;--blue-dark:#ff6d00;--purple-primary:#ff7043;--purple-dark:#d84315}
+body.theme-forest{--bg-main:#0a1a0a;--bg-card:#142814;--bg-card-hover:#1e3a1e;--bg-surface:#061006;--border-color:#2d5a2d;--green-primary:#76ff03;--green-dark:#64dd17;--blue-primary:#69f0ae;--blue-dark:#00c853}
+body.theme-neon{--bg-main:#0a0014;--bg-card:#150028;--bg-card-hover:#200040;--bg-surface:#050008;--border-color:#4a0080;--green-primary:#39ff14;--green-dark:#00e600;--blue-primary:#00fff7;--blue-dark:#00bcd4;--purple-primary:#ff00e5;--purple-dark:#cc00b8}
+body.theme-candy{--bg-main:#1a0d1e;--bg-card:#2d1435;--bg-card-hover:#3d1e48;--bg-surface:#100812;--border-color:#5a2d6a;--green-primary:#ff86d0;--green-dark:#e070b8;--blue-primary:#ce82ff;--blue-dark:#a568cc;--purple-primary:#ff6eb4;--purple-dark:#e050a0}
+body.theme-arctic{--bg-main:#0d1820;--bg-card:#152838;--bg-card-hover:#1e3850;--bg-surface:#081018;--border-color:#2d5070;--green-primary:#80deea;--green-dark:#4dd0e1;--blue-primary:#b3e5fc;--blue-dark:#81d4fa;--text-secondary:#90caf9}
+body.theme-gold{--bg-main:#1a1400;--bg-card:#2d2200;--bg-card-hover:#403000;--bg-surface:#100c00;--border-color:#5a4500;--green-primary:#ffd700;--green-dark:#ffb300;--blue-primary:#ffe082;--blue-dark:#ffc107;--purple-primary:#ffab00;--purple-dark:#ff8f00}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg-surface)}
+::-webkit-scrollbar-thumb{background:var(--border-color);border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--text-muted)}
+
+/* ============================================
+   DUOLINGO-STYLE RAISED BUTTONS
+   ============================================ */
+.btn{
+  font-family:var(--font-main);
+  font-weight:700;
+  font-size:1rem;
+  border:none;
+  border-radius:var(--radius-md);
+  cursor:pointer;
+  padding:13px 24px;
+  text-transform:uppercase;
+  letter-spacing:.8px;
+  transition:all var(--transition-fast);
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:translateY(3px)}
+
+.btn-green{background:var(--green-primary);color:#fff;box-shadow:var(--shadow-raised) var(--green-dark)}
+.btn-green:hover{filter:brightness(1.1);box-shadow:0 5px 0 var(--green-dark)}
+.btn-green:active{box-shadow:var(--shadow-pressed) var(--green-dark)}
+
+.btn-blue{background:var(--blue-primary);color:#fff;box-shadow:var(--shadow-raised) var(--blue-dark)}
+.btn-blue:hover{filter:brightness(1.1);box-shadow:0 5px 0 var(--blue-dark)}
+.btn-blue:active{box-shadow:var(--shadow-pressed) var(--blue-dark)}
+
+.btn-purple{background:var(--purple-primary);color:#fff;box-shadow:var(--shadow-raised) var(--purple-dark)}
+.btn-purple:hover{filter:brightness(1.1);box-shadow:0 5px 0 var(--purple-dark)}
+.btn-purple:active{box-shadow:var(--shadow-pressed) var(--purple-dark)}
+
+.btn-orange{background:var(--orange-primary);color:#fff;box-shadow:var(--shadow-raised) var(--orange-dark)}
+.btn-orange:hover{filter:brightness(1.1);box-shadow:0 5px 0 var(--orange-dark)}
+.btn-orange:active{box-shadow:var(--shadow-pressed) var(--orange-dark)}
+
+.btn-red{background:var(--red-primary);color:#fff;box-shadow:var(--shadow-raised) var(--red-dark)}
+.btn-red:hover{filter:brightness(1.1);box-shadow:0 5px 0 var(--red-dark)}
+.btn-red:active{box-shadow:var(--shadow-pressed) var(--red-dark)}
+
+.btn-pearl{background:linear-gradient(135deg,#a78bfa,#818cf8,#6366f1);color:#fff;box-shadow:var(--shadow-raised) #4338ca}
+.btn-pearl:hover{filter:brightness(1.15);box-shadow:0 5px 0 #4338ca}
+.btn-pearl:active{box-shadow:var(--shadow-pressed) #4338ca}
+
+.btn-ghost{background:transparent;color:var(--text-secondary);border:2px solid var(--border-color);box-shadow:var(--shadow-raised) rgba(0,0,0,.3)}
+.btn-ghost:hover{border-color:var(--text-secondary);color:#fff}
+.btn-ghost:active{box-shadow:var(--shadow-pressed) rgba(0,0,0,.3)}
+
+.btn-sm{padding:9px 16px;font-size:.85rem;border-radius:var(--radius-sm)}
+.btn-lg{padding:16px 36px;font-size:1.15rem;border-radius:var(--radius-lg)}
+.btn-xl{padding:18px 42px;font-size:1.25rem;border-radius:var(--radius-lg)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none}
+
+/* ============================================
+   LETTER TILE BUTTONS (Duolingo word-bank)
+   ============================================ */
+.letter-tile{
+  font-family:var(--font-main);
+  font-weight:800;font-size:1.3rem;
+  width:52px;height:52px;
+  border:2px solid var(--border-color);
+  border-radius:var(--radius-sm);
+  background:var(--bg-card);color:var(--text-primary);
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 0 #0d181d;
+  transition:all var(--transition-fast);
+  text-transform:uppercase;user-select:none;
+}
+.letter-tile:hover{background:var(--bg-card-hover);border-color:var(--blue-primary);transform:translateY(-2px);box-shadow:0 6px 0 #0d181d}
+.letter-tile:active{transform:translateY(2px);box-shadow:0 2px 0 #0d181d}
+.letter-tile.selected{background:var(--blue-primary);border-color:var(--blue-dark);color:#fff;box-shadow:0 4px 0 var(--blue-dark);animation:tileSelect .25s ease}
+.letter-tile.correct{background:var(--green-primary);border-color:var(--green-dark);color:#fff;box-shadow:0 4px 0 var(--green-dark);animation:tileCorrect .4s ease}
+.letter-tile.wrong{background:var(--red-primary);border-color:var(--red-dark);color:#fff;box-shadow:0 4px 0 var(--red-dark);animation:tileWrong .5s ease}
+
+@keyframes tileSelect{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes tileCorrect{0%{transform:scale(1) rotate(0)}25%{transform:scale(1.2) rotate(-5deg)}50%{transform:scale(1.1) rotate(3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes tileWrong{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* ============================================
+   LAYOUT
+   ============================================ */
+.app{max-width:900px;margin:0 auto;padding:16px 20px 40px}
+
+/* ============================================
+   HEADER / NAV
+   ============================================ */
+.header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0;margin-bottom:8px;
+  border-bottom:2px solid var(--border-color);
+}
+.logo{
+  font-size:1.6rem;font-weight:900;
+  background:linear-gradient(135deg,var(--green-primary),var(--blue-primary));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;letter-spacing:-.5px;cursor:pointer;
+}
+.logo span{font-weight:600;opacity:.7}
+.stats-bar{display:flex;align-items:center;gap:14px}
+.stat{display:flex;align-items:center;gap:5px;font-weight:700;font-size:.9rem;cursor:pointer;padding:4px 8px;border-radius:var(--radius-sm);transition:background var(--transition-fast)}
+.stat:hover{background:var(--bg-card)}
+.stat .icon{font-size:1.15rem}
+.stat .val{color:var(--text-primary)}
+.pearl-stat .val{color:#a78bfa}
+.pearl-stat .icon{animation:pearlShine 2s ease-in-out infinite alternate}
+@keyframes pearlShine{from{filter:brightness(1) drop-shadow(0 0 2px rgba(167,139,250,.3))}to{filter:brightness(1.3) drop-shadow(0 0 8px rgba(167,139,250,.7))}}
+
+/* ============================================
+   PROGRESS BAR
+   ============================================ */
+.progress-wrap{width:100%;height:18px;background:var(--bg-surface);border-radius:20px;overflow:hidden;margin:12px 0 20px;border:2px solid var(--border-color)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--green-primary),var(--blue-primary));border-radius:20px;transition:width .6s cubic-bezier(.22,1,.36,1);position:relative}
+.progress-fill::after{content:'';position:absolute;top:2px;left:4px;right:4px;height:5px;background:rgba(255,255,255,.25);border-radius:10px}
+
+/* ============================================
+   SCREENS
+   ============================================ */
+.screen{display:none;animation:fadeIn .35s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* ============================================
+   HOME SCREEN
+   ============================================ */
+.hero{text-align:center;padding:30px 0 20px}
+.hero h1{font-size:2.2rem;font-weight:900;margin-bottom:6px}
+.hero h1 .accent{color:var(--green-primary)}
+.hero p{color:var(--text-secondary);font-size:1.05rem;max-width:500px;margin:0 auto}
+
+.game-modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:24px}
+.mode-card{
+  background:var(--bg-card);border:2px solid var(--border-color);border-radius:var(--radius-lg);
+  padding:24px;cursor:pointer;transition:all var(--transition-med);
+  position:relative;overflow:hidden;box-shadow:0 4px 0 rgba(0,0,0,.3);
+}
+.mode-card:hover{transform:translateY(-4px);box-shadow:0 8px 0 rgba(0,0,0,.3);border-color:var(--blue-primary)}
+.mode-card:active{transform:translateY(0);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.mode-card .mode-icon{font-size:2.4rem;margin-bottom:10px;display:block}
+.mode-card .mode-title{font-size:1.15rem;font-weight:800;margin-bottom:4px}
+.mode-card .mode-desc{font-size:.85rem;color:var(--text-secondary);line-height:1.4}
+.mode-card .mode-badge{position:absolute;top:12px;right:12px;background:var(--green-primary);color:#fff;font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+.mode-card .pearl-reward{position:absolute;bottom:12px;right:12px;font-size:.75rem;font-weight:700;color:#a78bfa;display:flex;align-items:center;gap:4px}
+
+/* Sets selector */
+.sets-section{margin-top:30px}
+.sets-section h2{font-size:1.3rem;font-weight:800;margin-bottom:12px}
+.sets-grid{display:flex;flex-wrap:wrap;gap:8px;max-height:300px;overflow-y:auto;padding:8px;background:var(--bg-surface);border-radius:var(--radius-md);border:1px solid var(--border-color)}
+.set-chip{font-family:var(--font-main);font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:var(--radius-sm);border:2px solid var(--border-color);background:var(--bg-card);color:var(--text-secondary);cursor:pointer;transition:all var(--transition-fast);box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.set-chip:hover{border-color:var(--blue-primary);color:#fff;transform:translateY(-2px);box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.set-chip:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.set-chip.completed{border-color:var(--green-primary);color:var(--green-primary)}
+.set-chip.completed::after{content:' ✓'}
+.set-pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}
+
+/* ============================================
+   GAME SCREEN (Shared)
+   ============================================ */
+.game-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.game-header .back-btn{font-family:var(--font-main);background:none;border:none;color:var(--text-secondary);font-size:1.4rem;cursor:pointer;padding:4px 8px;transition:color var(--transition-fast)}
+.game-header .back-btn:hover{color:#fff}
+.game-title{font-size:1.1rem;font-weight:800;text-align:center;flex:1}
+.game-info{display:flex;align-items:center;gap:16px;font-weight:700;font-size:.9rem}
+.game-info .hearts{color:var(--red-primary)}
+.game-info .score{color:var(--yellow-primary)}
+
+.game-prompt{text-align:center;padding:20px;margin:10px 0 20px;font-size:1.2rem;font-weight:700;color:var(--text-secondary)}
+.game-prompt .highlight{color:var(--blue-primary);font-size:1.6rem;display:block;margin-top:8px;letter-spacing:2px}
+
+/* Answer area */
+.answer-area{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:60px;padding:16px;margin-bottom:20px;background:var(--bg-surface);border:2px dashed var(--border-color);border-radius:var(--radius-md);transition:border-color var(--transition-fast)}
+.answer-area.active{border-color:var(--blue-primary)}
+.answer-area.correct-area{border-color:var(--green-primary);background:rgba(88,204,2,.06)}
+.answer-area.wrong-area{border-color:var(--red-primary);background:rgba(255,75,75,.06)}
+
+.answer-slot{width:48px;height:52px;border:2px solid var(--border-color);border-radius:var(--radius-sm);background:var(--bg-card);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;text-transform:uppercase;color:var(--text-primary);transition:all var(--transition-fast)}
+.answer-slot.filled{border-color:var(--blue-primary);background:var(--blue-primary);color:#fff}
+.answer-slot.current{border-color:var(--yellow-primary);box-shadow:0 0 12px var(--yellow-glow)}
+
+.letter-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px}
+
+/* ============================================
+   WORD SUDOKU
+   ============================================ */
+.sudoku-grid{display:inline-grid;gap:2px;background:var(--border-color);border:3px solid var(--text-secondary);border-radius:var(--radius-sm);margin:0 auto;padding:2px}
+.sudoku-cell{width:50px;height:50px;display:flex;align-items:center;justify-content:center;font-family:var(--font-main);font-weight:800;font-size:1.2rem;text-transform:uppercase;background:var(--bg-card);color:var(--text-primary);cursor:pointer;transition:all var(--transition-fast);border:none}
+.sudoku-cell.given{color:var(--blue-primary);cursor:default}
+.sudoku-cell.selected-cell{background:var(--bg-card-hover);box-shadow:inset 0 0 0 2px var(--yellow-primary)}
+.sudoku-cell.thick-right{border-right:3px solid var(--text-secondary)}
+.sudoku-cell.thick-bottom{border-bottom:3px solid var(--text-secondary)}
+.sudoku-wrap{text-align:center;overflow-x:auto;padding:10px 0}
+.sudoku-letters{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+
+/* ============================================
+   WORD SEARCH
+   ============================================ */
+.ws-grid{display:inline-grid;gap:2px;margin:0 auto}
+.ws-cell{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;text-transform:uppercase;background:var(--bg-card);border:2px solid var(--border-color);border-radius:6px;cursor:pointer;user-select:none;transition:all var(--transition-fast)}
+.ws-cell:hover{background:var(--bg-card-hover);border-color:var(--blue-primary)}
+.ws-cell.ws-selected{background:var(--blue-primary);color:#fff;border-color:var(--blue-dark)}
+.ws-cell.ws-found{background:var(--green-primary);color:#fff;border-color:var(--green-dark)}
+.ws-wrap{text-align:center;overflow-x:auto;padding:10px 0}
+.ws-words{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.ws-word{padding:6px 14px;border-radius:var(--radius-sm);background:var(--bg-surface);border:2px solid var(--border-color);font-weight:700;font-size:.9rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:1px}
+.ws-word.found{border-color:var(--green-primary);color:var(--green-primary);text-decoration:line-through}
+
+/* ============================================
+   MISSING LETTERS
+   ============================================ */
+.ml-word{display:flex;justify-content:center;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.ml-char{width:48px;height:56px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.4rem;text-transform:uppercase;background:var(--bg-card);border:2px solid var(--border-color);border-radius:var(--radius-sm);color:var(--text-primary)}
+.ml-char.blank{border-color:var(--yellow-primary);color:var(--yellow-primary);cursor:pointer;box-shadow:0 0 10px var(--yellow-glow)}
+.ml-char.blank.filled-blank{border-color:var(--blue-primary);color:var(--blue-primary);box-shadow:0 0 10px var(--blue-glow)}
+.ml-hint{text-align:center;color:var(--text-muted);font-size:.95rem;margin-bottom:16px;font-style:italic}
+
+/* ============================================
+   WORD MATCH
+   ============================================ */
+.match-container{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:0 auto}
+.match-col{display:flex;flex-direction:column;gap:10px}
+.match-item{padding:14px 18px;background:var(--bg-card);border:2px solid var(--border-color);border-radius:var(--radius-md);font-weight:700;font-size:.95rem;cursor:pointer;transition:all var(--transition-fast);text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.match-item:hover{border-color:var(--blue-primary);transform:translateY(-2px);box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.match-item:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.match-item.match-selected{border-color:var(--blue-primary);background:rgba(28,176,246,.12)}
+.match-item.match-correct{border-color:var(--green-primary);background:rgba(88,204,2,.12);color:var(--green-primary);pointer-events:none}
+.match-item.match-wrong{border-color:var(--red-primary);background:rgba(255,75,75,.12);color:var(--red-primary)}
+.match-item .def-text{font-weight:600;color:var(--text-secondary);font-size:.85rem}
+
+/* ============================================
+   SHOP SCREEN
+   ============================================ */
+.shop-header{text-align:center;padding:20px 0 10px}
+.shop-header h1{font-size:1.8rem;font-weight:900;margin-bottom:4px}
+.shop-balance{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(167,139,250,.15),rgba(99,102,241,.15));border:2px solid #6366f1;border-radius:var(--radius-lg);padding:10px 24px;font-size:1.1rem;font-weight:800;color:#a78bfa;margin:12px 0}
+.shop-balance .pearl-icon{font-size:1.4rem;animation:pearlShine 2s ease-in-out infinite alternate}
+
+.shop-tabs{display:flex;justify-content:center;gap:8px;margin:18px 0;flex-wrap:wrap}
+.shop-tab{font-family:var(--font-main);font-weight:700;font-size:.85rem;padding:10px 20px;border-radius:var(--radius-md);border:2px solid var(--border-color);background:var(--bg-card);color:var(--text-secondary);cursor:pointer;transition:all var(--transition-fast);box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.shop-tab:hover{border-color:var(--blue-primary);color:#fff}
+.shop-tab:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.shop-tab.active{background:var(--purple-primary);border-color:var(--purple-dark);color:#fff;box-shadow:0 3px 0 var(--purple-dark)}
+
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:16px}
+.shop-card{
+  background:var(--bg-card);border:2px solid var(--border-color);border-radius:var(--radius-lg);
+  padding:20px;text-align:center;transition:all var(--transition-med);position:relative;overflow:hidden;
+}
+.shop-card:hover{transform:translateY(-3px);border-color:var(--purple-primary);box-shadow:0 6px 20px rgba(167,139,250,.15)}
+.shop-card .shop-item-icon{font-size:3rem;display:block;margin-bottom:10px}
+.shop-card .shop-item-name{font-size:1rem;font-weight:800;margin-bottom:4px}
+.shop-card .shop-item-desc{font-size:.8rem;color:var(--text-muted);margin-bottom:12px;line-height:1.3}
+.shop-card .shop-item-price{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;font-weight:800;color:#a78bfa;margin-bottom:12px}
+.shop-card .owned-badge{position:absolute;top:10px;right:10px;background:var(--green-primary);color:#fff;font-size:.65rem;font-weight:800;padding:3px 8px;border-radius:12px;text-transform:uppercase}
+.shop-card .equipped-badge{position:absolute;top:10px;right:10px;background:var(--blue-primary);color:#fff;font-size:.65rem;font-weight:800;padding:3px 8px;border-radius:12px;text-transform:uppercase}
+.shop-card.shop-card-owned{border-color:var(--green-dark)}
+
+/* Pearl purchase modal */
+.purchase-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:1000;align-items:center;justify-content:center;animation:fadeIn .3s ease}
+.purchase-modal.show{display:flex}
+.purchase-box{background:var(--bg-card);border:2px solid #6366f1;border-radius:var(--radius-xl);padding:36px;max-width:480px;width:92%;text-align:center;animation:modalPop .4s cubic-bezier(.22,1,.36,1)}
+.purchase-box h2{font-size:1.5rem;font-weight:900;margin-bottom:6px;color:#a78bfa}
+.purchase-box p{color:var(--text-secondary);margin-bottom:20px;font-size:.9rem}
+.pearl-packs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.pearl-pack{background:var(--bg-surface);border:2px solid var(--border-color);border-radius:var(--radius-md);padding:16px;cursor:pointer;transition:all var(--transition-fast);box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.pearl-pack:hover{border-color:#a78bfa;transform:translateY(-2px);box-shadow:0 5px 0 rgba(0,0,0,.3)}
+.pearl-pack:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
+.pearl-pack .pack-amount{font-size:1.4rem;font-weight:900;color:#a78bfa;display:block}
+.pearl-pack .pack-price{font-size:.85rem;font-weight:700;color:var(--text-secondary);margin-top:4px}
+.pearl-pack .pack-bonus{font-size:.7rem;font-weight:700;color:var(--green-primary);margin-top:2px}
+.pearl-pack.popular{border-color:var(--purple-primary);position:relative}
+.pearl-pack.popular::before{content:'BEST VALUE';position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--purple-primary);color:#fff;font-size:.6rem;font-weight:800;padding:2px 8px;border-radius:8px}
+
+/* ============================================
+   RESULT MODAL
+   ============================================ */
+.modal-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:1000;align-items:center;justify-content:center;animation:fadeIn .3s ease}
+.modal-overlay.show{display:flex}
+.modal{background:var(--bg-card);border:2px solid var(--border-color);border-radius:var(--radius-xl);padding:40px;max-width:420px;width:90%;text-align:center;animation:modalPop .4s cubic-bezier(.22,1,.36,1)}
+@keyframes modalPop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.modal .result-icon{font-size:4rem;margin-bottom:12px;display:block}
+.modal h2{font-size:1.6rem;font-weight:900;margin-bottom:8px}
+.modal p{color:var(--text-secondary);margin-bottom:20px;font-size:1rem}
+.modal .result-stats{display:flex;justify-content:center;gap:20px;margin-bottom:24px;flex-wrap:wrap}
+.modal .result-stat{text-align:center}
+.modal .result-stat .label{font-size:.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:1px}
+.modal .result-stat .value{font-size:1.6rem;font-weight:900;color:var(--green-primary)}
+.modal .result-stat .value.pearl-val{color:#a78bfa}
+.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+.pearl-earn-anim{
+  animation:pearlBounce .8s cubic-bezier(.22,1,.36,1);
+  display:inline-block;
+}
+@keyframes pearlBounce{
+  0%{transform:scale(0) rotate(-30deg);opacity:0}
+  50%{transform:scale(1.3) rotate(5deg);opacity:1}
+  100%{transform:scale(1) rotate(0);opacity:1}
+}
+
+/* ============================================
+   TOAST
+   ============================================ */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bg-card);border:2px solid var(--border-color);border-radius:var(--radius-md);padding:12px 28px;font-weight:700;font-size:.95rem;box-shadow:0 8px 30px rgba(0,0,0,.5);z-index:1100;transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .4s ease;opacity:0}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.toast-success{border-color:var(--green-primary);color:var(--green-primary)}
+.toast.toast-error{border-color:var(--red-primary);color:var(--red-primary)}
+.toast.toast-info{border-color:var(--blue-primary);color:var(--blue-primary)}
+.toast.toast-pearl{border-color:#a78bfa;color:#a78bfa}
+
+/* ============================================
+   CONFETTI CANVAS
+   ============================================ */
+#confetti-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1050}
+
+/* ============================================
+   NEON FOOTER
+   ============================================ */
+.neon-footer{
+  margin-top:60px;
+  padding:30px 20px;
+  text-align:center;
+  position:relative;
+  border-top:1px solid rgba(167,139,250,.2);
+}
+.neon-footer::before{
+  content:'';position:absolute;top:-1px;left:10%;right:10%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--neon-cyan),var(--neon-pink),var(--neon-purple),transparent);
+  filter:blur(1px);
+}
+.neon-footer .footer-brand{
+  font-size:1.1rem;font-weight:900;
+  letter-spacing:1.5px;
+  margin-bottom:6px;
+  background:linear-gradient(90deg,var(--neon-cyan),var(--neon-pink),var(--neon-purple),var(--neon-cyan));
+  background-size:300% 100%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:neonShift 4s ease infinite;
+  text-shadow:none;
+}
+@keyframes neonShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.neon-footer .footer-copy{
+  font-size:.8rem;font-weight:700;
+  color:rgba(255,255,255,.35);
+  letter-spacing:.5px;
+}
+.neon-footer .footer-copy .neon-symbol{
+  display:inline-block;
+  color:var(--neon-cyan);
+  text-shadow:0 0 6px var(--neon-cyan),0 0 12px var(--neon-cyan),0 0 24px rgba(0,255,247,.3);
+  animation:neonPulse 2s ease-in-out infinite alternate;
+  margin:0 2px;
+}
+@keyframes neonPulse{
+  from{text-shadow:0 0 4px var(--neon-cyan),0 0 8px var(--neon-cyan)}
+  to{text-shadow:0 0 8px var(--neon-cyan),0 0 20px var(--neon-cyan),0 0 40px rgba(0,255,247,.4)}
+}
+.neon-footer .footer-tagline{
+  font-size:.7rem;
+  color:rgba(255,255,255,.2);
+  margin-top:6px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.neon-divider{
+  width:120px;height:2px;margin:10px auto;
+  background:linear-gradient(90deg,transparent,var(--neon-pink),transparent);
+  border-radius:2px;
+  animation:neonDivPulse 3s ease-in-out infinite alternate;
+}
+@keyframes neonDivPulse{from{opacity:.4;width:80px}to{opacity:1;width:140px}}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media(max-width:600px){
+  .hero h1{font-size:1.6rem}
+  .game-modes{grid-template-columns:1fr}
+  .letter-tile{width:44px;height:44px;font-size:1.1rem}
+  .answer-slot{width:40px;height:44px;font-size:1.1rem}
+  .sudoku-cell{width:38px;height:38px;font-size:.95rem}
+  .ws-cell{width:32px;height:32px;font-size:.85rem}
+  .match-container{grid-template-columns:1fr;max-width:100%}
+  .modal{padding:28px 20px}
+  .stats-bar{gap:8px}
+  .stat{font-size:.78rem;padding:2px 4px}
+  .shop-grid{grid-template-columns:1fr}
+  .pearl-packs{grid-template-columns:1fr}
+  .neon-footer .footer-brand{font-size:.95rem}
+}
+
+/* ============================================
+   MISC
+   ============================================ */
+.text-center{text-align:center}
+.mt-1{margin-top:8px}.mt-2{margin-top:16px}.mt-3{margin-top:24px}.mt-4{margin-top:32px}
+.mb-1{margin-bottom:8px}.mb-2{margin-bottom:16px}
+.flex-center{display:flex;align-items:center;justify-content:center}
+.gap-2{gap:16px}
+.category-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.streak-fire{animation:fireGlow 1.5s ease-in-out infinite alternate}
+@keyframes fireGlow{from{text-shadow:0 0 8px rgba(255,150,0,.4)}to{text-shadow:0 0 18px rgba(255,150,0,.8)}}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="toast" id="toast"></div>
+
+<!-- RESULT MODAL -->
+<div class="modal-overlay" id="resultModal">
+  <div class="modal">
+    <span class="result-icon" id="resultIcon"></span>
+    <h2 id="resultTitle"></h2>
+    <p id="resultMsg"></p>
+    <div class="result-stats">
+      <div class="result-stat"><div class="label">Score</div><div class="value" id="resultScore">0</div></div>
+      <div class="result-stat"><div class="label">Pearls</div><div class="value pearl-val" id="resultPearls">0</div></div>
+      <div class="result-stat"><div class="label">Accuracy</div><div class="value" id="resultAcc">0%</div></div>
+      <div class="result-stat"><div class="label">Time</div><div class="value" id="resultTime">0s</div></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="goHome()">🏠 Home</button>
+      <button class="btn btn-purple" onclick="openShop()">🛍️ Shop</button>
+      <button class="btn btn-green" onclick="playNext()">▶ Next Set</button>
+    </div>
+  </div>
+</div>
+
+<!-- PEARL PURCHASE MODAL -->
+<div class="purchase-modal" id="purchaseModal">
+  <div class="purchase-box">
+    <h2>🫧 Pearl Store</h2>
+    <p>Top up your pearls to unlock premium items faster!</p>
+    <div class="pearl-packs">
+      <div class="pearl-pack" onclick="buyPearls(50,'$0.99')">
+        <span class="pack-amount">🫧 50</span>
+        <span class="pack-price">$0.99</span>
+      </div>
+      <div class="pearl-pack" onclick="buyPearls(120,'$1.99')">
+        <span class="pack-amount">🫧 120</span>
+        <span class="pack-price">$1.99</span>
+        <span class="pack-bonus">+20 Bonus!</span>
+      </div>
+      <div class="pearl-pack popular" onclick="buyPearls(300,'$3.99')">
+        <span class="pack-amount">🫧 300</span>
+        <span class="pack-price">$3.99</span>
+        <span class="pack-bonus">+50 Bonus!</span>
+      </div>
+      <div class="pearl-pack" onclick="buyPearls(800,'$7.99')">
+        <span class="pack-amount">🫧 800</span>
+        <span class="pack-price">$7.99</span>
+        <span class="pack-bonus">+200 Bonus!</span>
+      </div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="closePurchaseModal()">Close</button>
+    <p style="margin-top:12px;font-size:.7rem;color:var(--text-muted)">💡 This is a demo — no real charges apply!</p>
+  </div>
+</div>
+
+<div class="app">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo" onclick="goHome()">Word<span>Quest</span></div>
+    <div class="stats-bar">
+      <div class="stat" title="Streak"><span class="icon streak-fire">🔥</span><span class="val" id="streakVal">0</span></div>
+      <div class="stat" title="XP"><span class="icon">⭐</span><span class="val" id="xpVal">0</span></div>
+      <div class="stat pearl-stat" title="Pearls — Click to shop" onclick="openShop()"><span class="icon">🫧</span><span class="val" id="pearlVal">0</span></div>
+    </div>
+  </header>
+
+  <!-- ===== HOME SCREEN ===== -->
+  <div class="screen active" id="homeScreen">
+    <div class="hero">
+      <h1>Play. Learn. <span class="accent">Master.</span></h1>
+      <p>1000 unique practice sets across 5 game modes. Earn 🫧 <strong style="color:#a78bfa">16 Pearls</strong> per set and spend them in the shop!</p>
+    </div>
+    <div class="game-modes">
+      <div class="mode-card" onclick="selectMode('scramble')">
+        <span class="mode-badge">Popular</span>
+        <span class="mode-icon">🔀</span>
+        <div class="mode-title">Word Scramble</div>
+        <div class="mode-desc">Unscramble the letters to form the correct word. Fast-paced and addictive!</div>
+        <div class="pearl-reward">🫧 16 Pearls</div>
+      </div>
+      <div class="mode-card" onclick="selectMode('sudoku')">
+        <span class="mode-badge">Brain Teaser</span>
+        <span class="mode-icon">🧩</span>
+        <div class="mode-title">Word Sudoku</div>
+        <div class="mode-desc">Fill the grid with letters — each row, column, and box must have unique letters.</div>
+        <div class="pearl-reward">🫧 16 Pearls</div>
+      </div>
+      <div class="mode-card" onclick="selectMode('search')">
+        <span class="mode-badge">Classic</span>
+        <span class="mode-icon">🔍</span>
+        <div class="mode-title">Word Search</div>
+        <div class="mode-desc">Find hidden words in a grid of letters. They can be horizontal, vertical, or diagonal!</div>
+        <div class="pearl-reward">🫧 16 Pearls</div>
+      </div>
+      <div class="mode-card" onclick="selectMode('missing')">
+        <span class="mode-badge">Learn</span>
+        <span class="mode-icon">✏️</span>
+        <div class="mode-title">Missing Letters</div>
+        <div class="mode-desc">Fill in the blanks to complete each word. Great for building spelling skills!</div>
+        <div class="pearl-reward">🫧 16 Pearls</div>
+      </div>
+      <div class="mode-card" onclick="selectMode('match')">
+        <span class="mode-badge">Vocabulary</span>
+        <span class="mode-icon">🔗</span>
+        <div class="mode-title">Word Match</div>
+        <div class="mode-desc">Match each word to its correct definition. Build your vocabulary fast!</div>
+        <div class="pearl-reward">🫧 16 Pearls</div>
+      </div>
+    </div>
+
+    <div class="sets-section" id="setsSection" style="display:none">
+      <h2 id="setsTitle">Select a Practice Set</h2>
+      <div class="sets-grid" id="setsGrid"></div>
+      <div class="set-pagination">
+        <button class="btn btn-ghost btn-sm" id="prevPage" onclick="changePage(-1)">◀ Prev</button>
+        <span id="pageInfo" style="font-weight:700;color:var(--text-secondary)"></span>
+        <button class="btn btn-ghost btn-sm" id="nextPage" onclick="changePage(1)">Next ▶</button>
+      </div>
+    </div>
+
+    <!-- NEON FOOTER (HOME) -->
+    <footer class="neon-footer">
+      <div class="footer-brand">WORDQUEST</div>
+      <div class="neon-divider"></div>
+      <div class="footer-copy">
+        <span class="neon-symbol">©</span> 2024 — 2026 AryanLLC <span class="neon-symbol">•</span> All Rights Reserved
+      </div>
+      <div class="footer-tagline">Crafted with 💜 for word lovers everywhere</div>
+    </footer>
+  </div>
+
+  <!-- ===== GAME SCREEN ===== -->
+  <div class="screen" id="gameScreen">
+    <div class="game-header">
+      <button class="back-btn" onclick="goHome()" title="Back to Home">✕</button>
+      <div class="game-title" id="gameTitle">Word Scramble</div>
+      <div class="game-info">
+        <span class="hearts" id="heartsDisplay">❤️❤️❤️</span>
+        <span class="score" id="scoreDisplay">⭐ 0</span>
+      </div>
+    </div>
+    <div class="progress-wrap"><div class="progress-fill" id="gameProg" style="width:0%"></div></div>
+    <div id="gameContent"></div>
+    <div class="text-center mt-3" id="gameActions"></div>
+    <footer class="neon-footer">
+      <div class="footer-copy"><span class="neon-symbol">©</span> AryanLLC <span class="neon-symbol">•</span> All Rights Reserved</div>
+    </footer>
+  </div>
+
+  <!-- ===== SHOP SCREEN ===== -->
+  <div class="screen" id="shopScreen">
+    <div class="game-header">
+      <button class="back-btn" onclick="goHome()" title="Back to Home">✕</button>
+      <div class="game-title">🛍️ Pearl Shop</div>
+      <div></div>
+    </div>
+    <div class="shop-header">
+      <h1>Pearl Shop</h1>
+      <p style="color:var(--text-secondary);font-size:.95rem">Spend your hard-earned pearls on themes, toys, and more!</p>
+      <div class="shop-balance">
+        <span class="pearl-icon">🫧</span>
+        <span id="shopPearlBalance">0</span> Pearls
+      </div>
+      <div style="margin-top:8px">
+        <button class="btn btn-pearl btn-sm" onclick="openPurchaseModal()">💳 Buy Pearls</button>
+      </div>
+    </div>
+
+    <div class="shop-tabs">
+      <button class="shop-tab active" onclick="switchShopTab('themes',this)">🎨 Themes</button>
+      <button class="shop-tab" onclick="switchShopTab('toys',this)">🧸 Toys</button>
+      <button class="shop-tab" onclick="switchShopTab('powerups',this)">⚡ Power-ups</button>
+      <button class="shop-tab" onclick="switchShopTab('badges',this)">🏅 Badges</button>
+      <button class="shop-tab" onclick="switchShopTab('avatars',this)">👤 Avatars</button>
+      <button class="shop-tab" onclick="switchShopTab('frames',this)">🖼️ Frames</button>
+    </div>
+
+    <div class="shop-grid" id="shopGrid"></div>
+
+    <footer class="neon-footer">
+      <div class="footer-brand">WORDQUEST</div>
+      <div class="neon-divider"></div>
+      <div class="footer-copy"><span class="neon-symbol">©</span> 2024 — 2026 AryanLLC <span class="neon-symbol">•</span> All Rights Reserved</div>
+      <div class="footer-tagline">Crafted with 💜 for word lovers everywhere</div>
+    </footer>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   WORD DATABASE — 150+ words with definitions & categories
+   ============================================================ */
+const WORDS=[
+  {w:"elephant",d:"Largest living land animal",c:"Animals"},
+  {w:"giraffe",d:"Tallest living terrestrial animal",c:"Animals"},
+  {w:"penguin",d:"Flightless seabird of the southern hemisphere",c:"Animals"},
+  {w:"dolphin",d:"Highly intelligent marine mammal",c:"Animals"},
+  {w:"leopard",d:"Large spotted wild cat",c:"Animals"},
+  {w:"panther",d:"Large powerful wild cat, often black",c:"Animals"},
+  {w:"buffalo",d:"Large wild ox with curved horns",c:"Animals"},
+  {w:"cheetah",d:"Fastest land animal",c:"Animals"},
+  {w:"gazelle",d:"Small graceful antelope",c:"Animals"},
+  {w:"gorilla",d:"Largest living primate",c:"Animals"},
+  {w:"hamster",d:"Small burrowing rodent kept as a pet",c:"Animals"},
+  {w:"parrot",d:"Colorful tropical bird that can mimic speech",c:"Animals"},
+  {w:"rabbit",d:"Small furry mammal with long ears",c:"Animals"},
+  {w:"salmon",d:"Large fish that swims upstream to spawn",c:"Animals"},
+  {w:"turtle",d:"Reptile with a protective shell",c:"Animals"},
+  {w:"falcon",d:"Fast bird of prey",c:"Animals"},
+  {w:"jaguar",d:"Large cat native to the Americas",c:"Animals"},
+  {w:"walrus",d:"Large marine mammal with tusks",c:"Animals"},
+  {w:"volcano",d:"Mountain that erupts lava and ash",c:"Nature"},
+  {w:"tornado",d:"Violently rotating column of air",c:"Nature"},
+  {w:"glacier",d:"Massive slow-moving body of ice",c:"Nature"},
+  {w:"thunder",d:"Sound caused by lightning",c:"Nature"},
+  {w:"rainbow",d:"Arch of colors formed by light refraction",c:"Nature"},
+  {w:"monsoon",d:"Seasonal wind bringing heavy rains",c:"Nature"},
+  {w:"canyon",d:"Deep gorge carved by a river",c:"Nature"},
+  {w:"desert",d:"Arid barren region with little rainfall",c:"Nature"},
+  {w:"forest",d:"Large area covered with trees",c:"Nature"},
+  {w:"island",d:"Land surrounded by water",c:"Nature"},
+  {w:"meadow",d:"Field of grass and wildflowers",c:"Nature"},
+  {w:"lagoon",d:"Shallow body of water separated from the sea",c:"Nature"},
+  {w:"tundra",d:"Vast treeless Arctic region",c:"Nature"},
+  {w:"aurora",d:"Natural light display near the poles",c:"Nature"},
+  {w:"cavern",d:"Large underground chamber",c:"Nature"},
+  {w:"geyser",d:"Hot spring that periodically erupts",c:"Nature"},
+  {w:"gravity",d:"Force that attracts objects toward Earth",c:"Science"},
+  {w:"neutron",d:"Subatomic particle with no charge",c:"Science"},
+  {w:"proton",d:"Positively charged subatomic particle",c:"Science"},
+  {w:"plasma",d:"Fourth state of matter",c:"Science"},
+  {w:"quantum",d:"Smallest discrete unit of energy",c:"Science"},
+  {w:"photon",d:"Particle of light energy",c:"Science"},
+  {w:"genome",d:"Complete set of genes in an organism",c:"Science"},
+  {w:"enzyme",d:"Protein that catalyzes biochemical reactions",c:"Science"},
+  {w:"fossil",d:"Preserved remains of ancient organisms",c:"Science"},
+  {w:"carbon",d:"Element essential to all known life",c:"Science"},
+  {w:"oxygen",d:"Element essential for breathing",c:"Science"},
+  {w:"helium",d:"Lightweight noble gas",c:"Science"},
+  {w:"prism",d:"Transparent object that disperses light",c:"Science"},
+  {w:"magnet",d:"Object that produces a magnetic field",c:"Science"},
+  {w:"orbit",d:"Path of a celestial body around another",c:"Science"},
+  {w:"nucleus",d:"Central part of an atom",c:"Science"},
+  {w:"server",d:"Computer that provides data to other computers",c:"Technology"},
+  {w:"router",d:"Device that forwards data between networks",c:"Technology"},
+  {w:"cursor",d:"Movable indicator on a computer screen",c:"Technology"},
+  {w:"widget",d:"Small application or component",c:"Technology"},
+  {w:"buffer",d:"Temporary data storage area",c:"Technology"},
+  {w:"kernel",d:"Core component of an operating system",c:"Technology"},
+  {w:"pixels",d:"Smallest addressable elements on a screen",c:"Technology"},
+  {w:"binary",d:"Number system using only 0 and 1",c:"Technology"},
+  {w:"cipher",d:"Algorithm for encrypting or decrypting data",c:"Technology"},
+  {w:"socket",d:"Endpoint for sending or receiving data",c:"Technology"},
+  {w:"domain",d:"Address that identifies a website",c:"Technology"},
+  {w:"module",d:"Self-contained unit of software",c:"Technology"},
+  {w:"mango",d:"Tropical stone fruit with sweet flesh",c:"Food"},
+  {w:"waffle",d:"Batter cake cooked in a patterned iron",c:"Food"},
+  {w:"pastry",d:"Baked dough product like croissants or pies",c:"Food"},
+  {w:"pretzel",d:"Baked bread twisted into a knot shape",c:"Food"},
+  {w:"noodle",d:"Thin strip of pasta or dough",c:"Food"},
+  {w:"ginger",d:"Spicy root used in cooking and medicine",c:"Food"},
+  {w:"almond",d:"Edible nut of the almond tree",c:"Food"},
+  {w:"butter",d:"Dairy product made from churning cream",c:"Food"},
+  {w:"cheese",d:"Food made from pressed curds of milk",c:"Food"},
+  {w:"pickle",d:"Preserved cucumber in vinegar or brine",c:"Food"},
+  {w:"celery",d:"Crisp green vegetable with long stalks",c:"Food"},
+  {w:"carrot",d:"Orange root vegetable rich in vitamins",c:"Food"},
+  {w:"pepper",d:"Spicy or sweet vegetable or seasoning",c:"Food"},
+  {w:"garlic",d:"Pungent bulb used as seasoning",c:"Food"},
+  {w:"cherry",d:"Small round red or dark fruit",c:"Food"},
+  {w:"soccer",d:"Team sport played with a round ball",c:"Sports"},
+  {w:"tennis",d:"Racket sport played on a court",c:"Sports"},
+  {w:"boxing",d:"Combat sport of fighting with fists",c:"Sports"},
+  {w:"hockey",d:"Team sport played on ice or field",c:"Sports"},
+  {w:"sprint",d:"Short fast race",c:"Sports"},
+  {w:"javelin",d:"Throwing event using a long spear",c:"Sports"},
+  {w:"archery",d:"Sport of shooting arrows with a bow",c:"Sports"},
+  {w:"rowing",d:"Sport of propelling a boat with oars",c:"Sports"},
+  {w:"fencing",d:"Sport of fighting with swords",c:"Sports"},
+  {w:"diving",d:"Sport of jumping into water",c:"Sports"},
+  {w:"karate",d:"Japanese martial art",c:"Sports"},
+  {w:"tackle",d:"Forcefully stopping an opponent",c:"Sports"},
+  {w:"sketch",d:"Quick rough drawing",c:"Arts"},
+  {w:"canvas",d:"Surface for painting",c:"Arts"},
+  {w:"bronze",d:"Metal alloy used in sculpture",c:"Arts"},
+  {w:"mosaic",d:"Art made from small colored pieces",c:"Arts"},
+  {w:"mural",d:"Large painting on a wall",c:"Arts"},
+  {w:"rhythm",d:"Regular repeated pattern of sound",c:"Arts"},
+  {w:"sonnet",d:"14-line poem with a specific rhyme scheme",c:"Arts"},
+  {w:"ballad",d:"Narrative poem or song",c:"Arts"},
+  {w:"drama",d:"Literary work meant to be performed",c:"Arts"},
+  {w:"lyric",d:"Words of a song",c:"Arts"},
+  {w:"tempo",d:"Speed at which music is played",c:"Arts"},
+  {w:"fresco",d:"Painting done on wet plaster",c:"Arts"},
+  {w:"harbor",d:"Sheltered body of water for ships",c:"Geography"},
+  {w:"summit",d:"Highest point of a mountain",c:"Geography"},
+  {w:"strait",d:"Narrow passage of water between two land masses",c:"Geography"},
+  {w:"plateau",d:"Flat elevated area of land",c:"Geography"},
+  {w:"valley",d:"Low area between hills or mountains",c:"Geography"},
+  {w:"delta",d:"Triangular area where a river meets the sea",c:"Geography"},
+  {w:"rapids",d:"Fast-flowing turbulent section of a river",c:"Geography"},
+  {w:"oasis",d:"Fertile spot in a desert",c:"Geography"},
+  {w:"fjord",d:"Long narrow inlet with steep sides",c:"Geography"},
+  {w:"marsh",d:"Area of low-lying waterlogged ground",c:"Geography"},
+  {w:"empire",d:"Group of nations ruled by a single authority",c:"History"},
+  {w:"throne",d:"Ceremonial seat of a monarch",c:"History"},
+  {w:"knight",d:"Medieval mounted warrior",c:"History"},
+  {w:"castle",d:"Large fortified building",c:"History"},
+  {w:"shield",d:"Protective armor carried in hand",c:"History"},
+  {w:"treaty",d:"Formal agreement between nations",c:"History"},
+  {w:"colony",d:"Territory under the control of another state",c:"History"},
+  {w:"legend",d:"Traditional story popularly regarded as historical",c:"History"},
+  {w:"planet",d:"Celestial body orbiting a star",c:"Space"},
+  {w:"nebula",d:"Cloud of gas and dust in outer space",c:"Space"},
+  {w:"comet",d:"Icy body that orbits the sun",c:"Space"},
+  {w:"quasar",d:"Extremely luminous active galactic nucleus",c:"Space"},
+  {w:"pulsar",d:"Highly magnetized rotating neutron star",c:"Space"},
+  {w:"galaxy",d:"System of millions of stars",c:"Space"},
+  {w:"meteor",d:"Small body from space entering atmosphere",c:"Space"},
+  {w:"crater",d:"Bowl-shaped depression on a surface",c:"Space"},
+  {w:"rocket",d:"Vehicle propelled by expelled gas",c:"Space"},
+  {w:"cosmos",d:"The universe seen as an ordered system",c:"Space"},
+  {w:"melody",d:"Sequence of musical notes forming a tune",c:"Music"},
+  {w:"guitar",d:"Stringed musical instrument",c:"Music"},
+  {w:"violin",d:"High-pitched stringed instrument",c:"Music"},
+  {w:"flute",d:"Woodwind instrument played sideways",c:"Music"},
+  {w:"chorus",d:"Group of singers or repeated section of a song",c:"Music"},
+  {w:"cymbal",d:"Brass percussion instrument",c:"Music"},
+  {w:"puzzle",d:"Game or problem that tests ingenuity",c:"Games"},
+  {w:"riddle",d:"Question phrased as a puzzle",c:"Games"},
+  {w:"trophy",d:"Prize awarded for achievement",c:"Games"},
+  {w:"bridge",d:"Structure spanning an obstacle",c:"Architecture"},
+  {w:"temple",d:"Building for worship",c:"Architecture"},
+  {w:"palace",d:"Grand residence of a ruler",c:"Architecture"},
+  {w:"pillar",d:"Tall vertical structure supporting a building",c:"Architecture"},
+  {w:"beacon",d:"Light or signal for guidance",c:"Objects"},
+  {w:"anchor",d:"Heavy device to moor a ship",c:"Objects"},
+  {w:"fabric",d:"Cloth produced by weaving or knitting",c:"Objects"},
+  {w:"ladder",d:"Device for climbing up or down",c:"Objects"},
+  {w:"goblet",d:"Drinking cup with a stem",c:"Objects"},
+  {w:"candle",d:"Wax cylinder with a wick for light",c:"Objects"},
+  {w:"mirror",d:"Reflective surface",c:"Objects"},
+  {w:"garden",d:"Cultivated area for growing plants",c:"Nature"},
+  {w:"breeze",d:"Gentle wind",c:"Nature"},
+  {w:"sunset",d:"Daily disappearance of the sun below the horizon",c:"Nature"},
+  {w:"wisdom",d:"Quality of having experience and good judgement",c:"Abstract"},
+  {w:"courage",d:"Ability to face fear and danger",c:"Abstract"},
+  {w:"desire",d:"Strong feeling of wanting something",c:"Abstract"},
+  {w:"spirit",d:"Nonphysical part of a person",c:"Abstract"},
+  {w:"wonder",d:"Feeling of amazement and admiration",c:"Abstract"},
+  {w:"virtue",d:"Behavior showing high moral standards",c:"Abstract"},
+  {w:"justice",d:"Fair treatment and behavior",c:"Abstract"},
+  {w:"enigma",d:"Something mysterious and puzzling",c:"Abstract"},
+];
+
+/* ============================================================
+   SHOP ITEMS DATABASE
+   ============================================================ */
+const SHOP_ITEMS={
+  themes:[
+    {id:'theme_default',name:'Default Dark',desc:'The classic WordQuest look',icon:'🌑',price:0,type:'theme',themeClass:''},
+    {id:'theme_ocean',name:'Deep Ocean',desc:'Dive into deep blue waters with calming tones',icon:'🌊',price:40,type:'theme',themeClass:'theme-ocean'},
+    {id:'theme_sunset',name:'Sunset Blaze',desc:'Warm sunset hues of orange and crimson',icon:'🌅',price:40,type:'theme',themeClass:'theme-sunset'},
+    {id:'theme_forest',name:'Enchanted Forest',desc:'Lush green tones of a magical woodland',icon:'🌲',price:40,type:'theme',themeClass:'theme-forest'},
+    {id:'theme_neon',name:'Neon Nights',desc:'Electric neon glow for night owls',icon:'💜',price:60,type:'theme',themeClass:'theme-neon'},
+    {id:'theme_candy',name:'Candy Pop',desc:'Sweet pink and purple candy vibes',icon:'🍬',price:50,type:'theme',themeClass:'theme-candy'},
+    {id:'theme_arctic',name:'Arctic Frost',desc:'Cool icy blues of the frozen north',icon:'❄️',price:45,type:'theme',themeClass:'theme-arctic'},
+    {id:'theme_gold',name:'Golden Royale',desc:'Luxurious gold for the word champions',icon:'👑',price:80,type:'theme',themeClass:'theme-gold'},
+  ],
+  toys:[
+    {id:'toy_teddy',name:'Word Teddy Bear',desc:'A cuddly bear that loves words',icon:'🧸',price:25,type:'toy'},
+    {id:'toy_robot',name:'Robo Speller',desc:'A tiny robot companion for your journey',icon:'🤖',price:35,type:'toy'},
+    {id:'toy_rocket',name:'Pearl Rocket',desc:'Blast off to vocabulary greatness!',icon:'🚀',price:30,type:'toy'},
+    {id:'toy_dragon',name:'Word Dragon',desc:'A fierce dragon that guards your pearls',icon:'🐉',price:55,type:'toy'},
+    {id:'toy_unicorn',name:'Unicorn Friend',desc:'Magical unicorn that sparkles with knowledge',icon:'🦄',price:45,type:'toy'},
+    {id:'toy_owl',name:'Professor Owl',desc:'The wisest companion for word mastery',icon:'🦉',price:40,type:'toy'},
+    {id:'toy_fox',name:'Clever Fox',desc:'Sly and quick with wordplay',icon:'🦊',price:30,type:'toy'},
+    {id:'toy_penguin',name:'Penguin Pal',desc:'Waddles along on your word adventure',icon:'🐧',price:20,type:'toy'},
+    {id:'toy_cat',name:'Neko Scholar',desc:'A studious cat with glasses',icon:'🐱',price:28,type:'toy'},
+    {id:'toy_alien',name:'Word Alien',desc:'From a galaxy of vocabulary',icon:'👽',price:50,type:'toy'},
+  ],
+  powerups:[
+    {id:'pu_hint',name:'Hint Pack (x5)',desc:'Get 5 free hints across any game mode',icon:'💡',price:15,type:'powerup'},
+    {id:'pu_heart',name:'Extra Hearts (x3)',desc:'Start with 6 hearts instead of 3',icon:'❤️‍🔥',price:20,type:'powerup'},
+    {id:'pu_time',name:'Time Freeze',desc:'Pause the timer for 30 seconds',icon:'⏸️',price:18,type:'powerup'},
+    {id:'pu_reveal',name:'Letter Reveal (x3)',desc:'Reveal a random correct letter',icon:'🔮',price:22,type:'powerup'},
+    {id:'pu_shield',name:'Heart Shield',desc:'Protect one wrong answer from losing a heart',icon:'🛡️',price:12,type:'powerup'},
+    {id:'pu_double',name:'Double Pearls',desc:'Earn 32 pearls on your next set!',icon:'✨',price:30,type:'powerup'},
+    {id:'pu_skip',name:'Skip Token (x2)',desc:'Skip a difficult question',icon:'⏭️',price:16,type:'powerup'},
+    {id:'pu_magnet',name:'Pearl Magnet',desc:'Attracts bonus pearls for 3 sets',icon:'🧲',price:35,type:'powerup'},
+  ],
+  badges:[
+    {id:'badge_star',name:'Rising Star',desc:'You\'re on your way to greatness!',icon:'⭐',price:10,type:'badge'},
+    {id:'badge_fire',name:'On Fire!',desc:'Show everyone your hot streak',icon:'🔥',price:15,type:'badge'},
+    {id:'badge_diamond',name:'Diamond Mind',desc:'A brilliant wordsmith badge',icon:'💎',price:50,type:'badge'},
+    {id:'badge_trophy',name:'Champion',desc:'For true word game champions',icon:'🏆',price:60,type:'badge'},
+    {id:'badge_crown',name:'Word King',desc:'Rule the kingdom of words',icon:'👑',price:75,type:'badge'},
+    {id:'badge_brain',name:'Big Brain',desc:'Certified genius status',icon:'🧠',price:40,type:'badge'},
+    {id:'badge_lightning',name:'Lightning Fast',desc:'Speed solver extraordinaire',icon:'⚡',price:35,type:'badge'},
+    {id:'badge_heart',name:'Word Lover',desc:'You love words and they love you',icon:'💖',price:20,type:'badge'},
+  ],
+  avatars:[
+    {id:'av_ninja',name:'Word Ninja',desc:'Silent but deadly vocabulary',icon:'🥷',price:30,type:'avatar'},
+    {id:'av_wizard',name:'Spell Wizard',desc:'Master of letter sorcery',icon:'🧙',price:35,type:'avatar'},
+    {id:'av_astronaut',name:'Space Speller',desc:'Spelling across the cosmos',icon:'🧑‍🚀',price:40,type:'avatar'},
+    {id:'av_pirate',name:'Word Pirate',desc:'Plundering the dictionary',icon:'🏴‍☠️',price:30,type:'avatar'},
+    {id:'av_detective',name:'Word Detective',desc:'Solving linguistic mysteries',icon:'🕵️',price:35,type:'avatar'},
+    {id:'av_chef',name:'Word Chef',desc:'Cooking up perfect sentences',icon:'👨‍🍳',price:25,type:'avatar'},
+    {id:'av_superhero',name:'Super Speller',desc:'Saving the world one word at a time',icon:'🦸',price:50,type:'avatar'},
+    {id:'av_robot',name:'Lexicon Bot',desc:'Programmed for perfection',icon:'🤖',price:45,type:'avatar'},
+  ],
+  frames:[
+    {id:'fr_neon',name:'Neon Glow Frame',desc:'Glowing neon border for your profile',icon:'🔲',price:20,type:'frame'},
+    {id:'fr_gold',name:'Golden Frame',desc:'Luxurious gold trim',icon:'🖼️',price:40,type:'frame'},
+    {id:'fr_rainbow',name:'Rainbow Frame',desc:'All the colors of the spectrum',icon:'🌈',price:35,type:'frame'},
+    {id:'fr_fire',name:'Fire Frame',desc:'Blazing hot border animation',icon:'🔥',price:45,type:'frame'},
+    {id:'fr_ice',name:'Ice Crystal Frame',desc:'Frozen elegance',icon:'🧊',price:30,type:'frame'},
+    {id:'fr_stars',name:'Starfield Frame',desc:'Twinkle twinkle little frame',icon:'✨',price:25,type:'frame'},
+    {id:'fr_diamond',name:'Diamond Frame',desc:'The most premium frame available',icon:'💠',price:90,type:'frame'},
+    {id:'fr_pixel',name:'Retro Pixel Frame',desc:'8-bit nostalgia vibes',icon:'👾',price:22,type:'frame'},
+  ]
+};
+
+/* ============================================================
+   SEEDED RNG (Mulberry32)
+   ============================================================ */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
+function seededShuffle(arr,rng){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*((i)+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const PEARLS_PER_SET=16;
+const STATE={
+  xp:0,streak:0,pearls:0,
+  completedSets:new Set(),
+  ownedItems:new Set(['theme_default']),
+  equippedTheme:'theme_default',
+  currentMode:null,currentSet:0,
+  score:0,hearts:3,
+  questionIndex:0,questions:[],
+  startTime:0,totalCorrect:0,totalAttempted:0,
+};
+const SETS_PER_PAGE=50;
+let currentPage=0;
+let currentShopTab='themes';
+
+// Load
+try{
+  const saved=JSON.parse(localStorage.getItem('wordquest_save_v2'));
+  if(saved){
+    STATE.xp=saved.xp||0;STATE.streak=saved.streak||0;STATE.pearls=saved.pearls||0;
+    STATE.completedSets=new Set(saved.completedSets||[]);
+    STATE.ownedItems=new Set(saved.ownedItems||['theme_default']);
+    STATE.equippedTheme=saved.equippedTheme||'theme_default';
+  }
+}catch(e){}
+
+function saveProgress(){
+  localStorage.setItem('wordquest_save_v2',JSON.stringify({
+    xp:STATE.xp,streak:STATE.streak,pearls:STATE.pearls,
+    completedSets:[...STATE.completedSets],
+    ownedItems:[...STATE.ownedItems],
+    equippedTheme:STATE.equippedTheme
+  }));
+}
+
+function updateStatsUI(){
+  document.getElementById('streakVal').textContent=STATE.streak;
+  document.getElementById('xpVal').textContent=STATE.xp;
+  document.getElementById('pearlVal').textContent=STATE.pearls;
+  const shopBal=document.getElementById('shopPearlBalance');
+  if(shopBal)shopBal.textContent=STATE.pearls;
+}
+function applyTheme(){
+  document.body.className='';
+  if(STATE.equippedTheme&&STATE.equippedTheme!=='theme_default'){
+    const item=SHOP_ITEMS.themes.find(t=>t.id===STATE.equippedTheme);
+    if(item)document.body.classList.add(item.themeClass);
+  }
+}
+applyTheme();
+updateStatsUI();
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function goHome(){document.getElementById('resultModal').classList.remove('show');showScreen('homeScreen')}
+
+/* ============================================================
+   SHOP
+   ============================================================ */
+function openShop(){
+  showScreen('shopScreen');
+  updateStatsUI();
+  renderShop();
+}
+
+function switchShopTab(tab,el){
+  currentShopTab=tab;
+  document.querySelectorAll('.shop-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderShop();
+}
+
+function renderShop(){
+  const grid=document.getElementById('shopGrid');
+  const items=SHOP_ITEMS[currentShopTab]||[];
+  grid.innerHTML='';
+  items.forEach(item=>{
+    const owned=STATE.ownedItems.has(item.id);
+    const equipped=item.type==='theme'&&STATE.equippedTheme===item.id;
+    const canAfford=STATE.pearls>=item.price;
+    const card=document.createElement('div');
+    card.className='shop-card'+(owned?' shop-card-owned':'');
+    card.innerHTML=`
+      ${equipped?'<span class="equipped-badge">Equipped</span>':owned?'<span class="owned-badge">Owned</span>':''}
+      <span class="shop-item-icon">${item.icon}</span>
+      <div class="shop-item-name">${item.name}</div>
+      <div class="shop-item-desc">${item.desc}</div>
+      <div class="shop-item-price">🫧 ${item.price} Pearls</div>
+      <br>
+      ${owned?(
+        item.type==='theme'?(equipped?
+          '<button class="btn btn-ghost btn-sm" disabled>Equipped ✓</button>':
+          '<button class="btn btn-blue btn-sm" onclick="equipTheme(\''+item.id+'\')">Equip</button>'
+        ):'<button class="btn btn-ghost btn-sm" disabled>Owned ✓</button>'
+      ):(
+        '<button class="btn btn-pearl btn-sm'+(canAfford?'':' disabled')+'" onclick="buyItem(\''+item.id+'\',\''+currentShopTab+'\')">'+
+        (canAfford?'Buy Now':'Not Enough 🫧')+'</button>'
+      )}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function buyItem(id,category){
+  const items=SHOP_ITEMS[category];
+  const item=items?.find(i=>i.id===id);
+  if(!item||STATE.ownedItems.has(id))return;
+  if(STATE.pearls<item.price){showToast('Not enough pearls!','error');return}
+  STATE.pearls-=item.price;
+  STATE.ownedItems.add(id);
+  saveProgress();updateStatsUI();
+  showToast('Purchased: '+item.name+'! 🎉','success');
+  fireConfetti();
+  renderShop();
+}
+
+function equipTheme(id){
+  STATE.equippedTheme=id;
+  applyTheme();
+  saveProgress();
+  showToast('Theme equipped! ✨','info');
+  renderShop();
+}
+
+function openPurchaseModal(){document.getElementById('purchaseModal').classList.add('show')}
+function closePurchaseModal(){document.getElementById('purchaseModal').classList.remove('show')}
+
+function buyPearls(amount,price){
+  STATE.pearls+=amount;
+  saveProgress();updateStatsUI();
+  closePurchaseModal();
+  showToast('Added '+amount+' pearls! (Demo — '+price+')','pearl');
+  fireConfetti();
+  renderShop();
+}
+
+/* ============================================================
+   MODE SELECTION & SET GRID
+   ============================================================ */
+function selectMode(mode){
+  STATE.currentMode=mode;
+  currentPage=0;
+  const titles={scramble:'🔀 Word Scramble',sudoku:'🧩 Word Sudoku',search:'🔍 Word Search',missing:'✏️ Missing Letters',match:'🔗 Word Match'};
+  document.getElementById('setsTitle').textContent=titles[mode]+' — Select a Set';
+  document.getElementById('setsSection').style.display='block';
+  renderSetsPage();
+  document.getElementById('setsSection').scrollIntoView({behavior:'smooth'});
+}
+
+function renderSetsPage(){
+  const grid=document.getElementById('setsGrid');
+  grid.innerHTML='';
+  const start=currentPage*SETS_PER_PAGE;
+  const end=Math.min(start+SETS_PER_PAGE,1000);
+  for(let i=start;i<end;i++){
+    const chip=document.createElement('button');
+    chip.className='set-chip';
+    const key=STATE.currentMode+'_'+i;
+    if(STATE.completedSets.has(key))chip.classList.add('completed');
+    chip.textContent='Set '+(i+1);
+    chip.onclick=()=>startGame(i);
+    grid.appendChild(chip);
+  }
+  const totalPages=Math.ceil(1000/SETS_PER_PAGE);
+  document.getElementById('pageInfo').textContent=`Page ${currentPage+1} / ${totalPages}`;
+  document.getElementById('prevPage').disabled=currentPage===0;
+  document.getElementById('nextPage').disabled=currentPage>=totalPages-1;
+}
+
+function changePage(dir){currentPage+=dir;renderSetsPage()}
+
+/* ============================================================
+   START GAME
+   ============================================================ */
+function startGame(setIndex){
+  STATE.currentSet=setIndex;
+  STATE.score=0;STATE.hearts=3;
+  STATE.questionIndex=0;
+  STATE.totalCorrect=0;STATE.totalAttempted=0;
+  STATE.startTime=Date.now();
+
+  const rng=mulberry32(setIndex*7919+modeHash(STATE.currentMode));
+  const words=seededShuffle(WORDS,rng);
+
+  const modeTitles={scramble:'Word Scramble',sudoku:'Word Sudoku',search:'Word Search',missing:'Missing Letters',match:'Word Match'};
+  document.getElementById('gameTitle').textContent=modeTitles[STATE.currentMode]+' — Set '+(setIndex+1);
+
+  switch(STATE.currentMode){
+    case 'scramble':setupScramble(words,rng);break;
+    case 'sudoku':setupSudoku(words,rng);break;
+    case 'search':setupSearch(words,rng);break;
+    case 'missing':setupMissing(words,rng);break;
+    case 'match':setupMatch(words,rng);break;
+  }
+  updateGameUI();
+  showScreen('gameScreen');
+}
+
+function modeHash(m){return{scramble:1,sudoku:2,search:3,missing:4,match:5}[m]||0}
+
+function updateGameUI(){
+  let h='';for(let i=0;i<STATE.hearts;i++)h+='❤️';
+  if(STATE.hearts<=0)h='💔';
+  document.getElementById('heartsDisplay').innerHTML=h;
+  document.getElementById('scoreDisplay').textContent='⭐ '+STATE.score;
+  const prog=STATE.questions.length>0?((STATE.questionIndex)/STATE.questions.length)*100:0;
+  document.getElementById('gameProg').style.width=Math.min(prog,100)+'%';
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+function showToast(msg,type='info'){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast toast-'+type+' show';
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* ============================================================
+   CONFETTI
+   ============================================================ */
+function fireConfetti(){
+  const canvas=document.getElementById('confetti-canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const pieces=[];
+  const colors=['#58cc02','#1cb0f6','#ce82ff','#ff9600','#ff4b4b','#ffc800','#ff86d0','#00cd9c','#a78bfa','#818cf8'];
+  for(let i=0;i<150;i++){
+    pieces.push({x:canvas.width/2+(Math.random()-.5)*200,y:canvas.height/2,vx:(Math.random()-.5)*15,vy:-Math.random()*18-5,w:Math.random()*10+5,h:Math.random()*6+3,color:colors[Math.floor(Math.random()*colors.length)],rot:Math.random()*360,rv:(Math.random()-.5)*10,gravity:.4,opacity:1});
+  }
+  let frame=0;
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    let alive=false;
+    pieces.forEach(p=>{
+      p.vy+=p.gravity;p.x+=p.vx;p.y+=p.vy;p.rot+=p.rv;p.opacity-=.008;
+      if(p.opacity>0){alive=true;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);ctx.globalAlpha=Math.max(p.opacity,0);ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()}
+    });
+    frame++;
+    if(alive&&frame<180)requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  draw();
+}
+
+/* ============================================================
+   GAME END — awards 16 pearls
+   ============================================================ */
+function endGame(won){
+  const elapsed=Math.floor((Date.now()-STATE.startTime)/1000);
+  const acc=STATE.totalAttempted>0?Math.round((STATE.totalCorrect/STATE.totalAttempted)*100):0;
+  let pearlsEarned=0;
+
+  if(won){
+    pearlsEarned=PEARLS_PER_SET;
+    STATE.xp+=STATE.score;STATE.streak++;
+    STATE.pearls+=pearlsEarned;
+    STATE.completedSets.add(STATE.currentMode+'_'+STATE.currentSet);
+    saveProgress();updateStatsUI();
+    fireConfetti();
+    document.getElementById('resultIcon').textContent='🎉';
+    document.getElementById('resultTitle').textContent='Amazing!';
+    document.getElementById('resultMsg').textContent='You completed Set '+(STATE.currentSet+1)+'! You earned '+pearlsEarned+' pearls!';
+  }else{
+    STATE.streak=0;saveProgress();updateStatsUI();
+    document.getElementById('resultIcon').textContent='😢';
+    document.getElementById('resultTitle').textContent='Out of Hearts!';
+    document.getElementById('resultMsg').textContent="Don't give up — try again!";
+  }
+  document.getElementById('resultScore').textContent=STATE.score;
+  document.getElementById('resultPearls').innerHTML=won?'<span class="pearl-earn-anim">🫧 +'+pearlsEarned+'</span>':'0';
+  document.getElementById('resultAcc').textContent=acc+'%';
+  document.getElementById('resultTime').textContent=elapsed+'s';
+  document.getElementById('resultModal').classList.add('show');
+}
+
+function playNext(){
+  document.getElementById('resultModal').classList.remove('show');
+  startGame((STATE.currentSet+1)%1000);
+}
+
+/* ============================================================
+   1) WORD SCRAMBLE
+   ============================================================ */
+function setupScramble(words,rng){
+  const count=8;
+  STATE.questions=words.slice(0,count).map(item=>{
+    let scrambled=scrambleWord(item.w,rng);
+    return{word:item.w,scrambled,hint:item.d,category:item.c};
+  });
+  STATE.questionIndex=0;
+  renderScrambleQuestion();
+}
+
+function scrambleWord(w,rng){
+  let letters=w.split('');let attempts=0;
+  do{letters=seededShuffle(letters,rng);attempts++}while(letters.join('')===w&&attempts<10);
+  return letters.join('');
+}
+
+function renderScrambleQuestion(){
+  if(STATE.questionIndex>=STATE.questions.length){endGame(true);return}
+  if(STATE.hearts<=0){endGame(false);return}
+  const q=STATE.questions[STATE.questionIndex];
+  const content=document.getElementById('gameContent');
+  const actions=document.getElementById('gameActions');
+  const scramLetters=q.scrambled.split('');
+  let selected=[];
+
+  content.innerHTML=`
+    <div class="game-prompt">
+      <span class="category-badge" style="background:var(--bg-surface);color:var(--purple-primary);border:1px solid var(--purple-primary)">${q.category}</span>
+      <br>Unscramble the letters:
+      <span class="highlight" id="scrambleHint" style="display:none;font-size:1rem;color:var(--text-muted);font-style:italic;letter-spacing:0;margin-top:4px"></span>
+    </div>
+    <div class="answer-area" id="answerArea"></div>
+    <div class="letter-bank" id="letterBank"></div>
+  `;
+  actions.innerHTML=`
+    <button class="btn btn-ghost btn-sm" onclick="scrambleShowHint()">💡 Hint</button>
+    <button class="btn btn-orange btn-sm" onclick="scrambleClear()">↩ Clear</button>
+    <button class="btn btn-green" id="scrambleCheckBtn" onclick="scrambleCheck()" disabled>Check ✓</button>
+  `;
+
+  const bank=document.getElementById('letterBank');
+  const area=document.getElementById('answerArea');
+
+  for(let i=0;i<q.word.length;i++){
+    const slot=document.createElement('div');
+    slot.className='answer-slot';slot.dataset.index=i;
+    area.appendChild(slot);
+  }
+
+  scramLetters.forEach((ch,i)=>{
+    const tile=document.createElement('button');
+    tile.className='letter-tile';tile.textContent=ch;tile.dataset.idx=i;
+    tile.onclick=()=>{
+      if(tile.classList.contains('selected'))return;
+      tile.classList.add('selected');
+      selected.push({ch,idx:i});
+      updateScrambleSlots();
+    };
+    bank.appendChild(tile);
+  });
+
+  function updateScrambleSlots(){
+    const slots=area.querySelectorAll('.answer-slot');
+    slots.forEach((s,i)=>{
+      if(i<selected.length){s.textContent=selected[i].ch;s.classList.add('filled')}
+      else{s.textContent='';s.classList.remove('filled')}
+      s.classList.toggle('current',i===selected.length);
+    });
+    document.getElementById('scrambleCheckBtn').disabled=selected.length!==q.word.length;
+  }
+
+  window._scrambleState={q,selected,scramLetters};
+  updateGameUI();
+}
+
+window.scrambleShowHint=function(){
+  const q=window._scrambleState.q;
+  const el=document.getElementById('scrambleHint');
+  el.style.display='block';el.textContent='💡 '+q.hint;
+};
+
+window.scrambleClear=function(){
+  const state=window._scrambleState;
+  state.selected.length=0;
+  document.querySelectorAll('.letter-tile').forEach(t=>t.classList.remove('selected'));
+  const slots=document.getElementById('answerArea').querySelectorAll('.answer-slot');
+  slots.forEach(s=>{s.textContent='';s.classList.remove('filled','current')});
+  slots[0]?.classList.add('current');
+  document.getElementById('scrambleCheckBtn').disabled=true;
+};
+
+window.scrambleCheck=function(){
+  const state=window._scrambleState;
+  const answer=state.selected.map(s=>s.ch).join('');
+  STATE.totalAttempted++;
+  if(answer===state.q.word){
+    STATE.totalCorrect++;STATE.score+=10;
+    showToast('Correct! +10 ⭐','success');
+    document.getElementById('answerArea').classList.add('correct-area');
+    setTimeout(()=>{STATE.questionIndex++;renderScrambleQuestion()},800);
+  }else{
+    STATE.hearts--;
+    showToast('Wrong! The answer was: '+state.q.word.toUpperCase(),'error');
+    document.getElementById('answerArea').classList.add('wrong-area');
+    setTimeout(()=>{STATE.questionIndex++;renderScrambleQuestion()},1200);
+  }
+  updateGameUI();
+};
+
+/* ============================================================
+   2) WORD SUDOKU (4x4)
+   ============================================================ */
+function setupSudoku(words,rng){
+  const chosen=words.slice(0,4).map(w=>w.w);
+  const letters=chosen.map(w=>w[0].toUpperCase());
+  const uniq=[...new Set(letters)];
+  while(uniq.length<4)uniq.push(String.fromCharCode(65+uniq.length));
+  const fourLetters=uniq.slice(0,4);
+  const puzzle=generateSudoku4x4(fourLetters,rng);
+  STATE.questions=[{puzzle,letters:fourLetters}];
+  STATE.questionIndex=0;
+  renderSudoku();
+}
+
+function generateSudoku4x4(letters,rng){
+  const base=[[0,1,2,3],[2,3,0,1],[1,0,3,2],[3,2,1,0]];
+  const perm=seededShuffle([0,1,2,3],rng);
+  const colPerm=seededShuffle([0,1,2,3],rng);
+  const solution=[];
+  for(let r=0;r<4;r++){solution[r]=[];for(let c=0;c<4;c++){solution[r][c]=letters[perm[base[r][colPerm[c]]]]}}
+  const puzzle=solution.map(row=>[...row]);
+  const positions=seededShuffle([...Array(16).keys()],rng);
+  const removeCount=8+Math.floor(rng()*3);
+  for(let i=0;i<removeCount&&i<positions.length;i++){
+    const r=Math.floor(positions[i]/4),c=positions[i]%4;
+    puzzle[r][c]='';
+  }
+  return{grid:puzzle,solution};
+}
+
+function renderSudoku(){
+  const q=STATE.questions[0];
+  const{grid,solution}=q.puzzle;const letters=q.letters;
+  const content=document.getElementById('gameContent');
+  const actions=document.getElementById('gameActions');
+  let selectedCell=null;let userGrid=grid.map(r=>[...r]);
+
+  content.innerHTML=`
+    <div class="game-prompt">Fill each row, column, and 2×2 box with the letters: <span class="highlight">${letters.join('  ')}</span></div>
+    <div class="sudoku-wrap"><div class="sudoku-grid" id="sudokuGrid" style="grid-template-columns:repeat(4,1fr)"></div></div>
+    <div class="sudoku-letters" id="sudokuLetterBank"></div>
+  `;
+  actions.innerHTML=`
+    <button class="btn btn-ghost btn-sm" onclick="sudokuClear()">🗑 Clear Cell</button>
+    <button class="btn btn-green" onclick="sudokuCheck()">Check ✓</button>
+  `;
+
+  const gridEl=document.getElementById('sudokuGrid');
+  const bankEl=document.getElementById('sudokuLetterBank');
+
+  function renderGrid(){
+    gridEl.innerHTML='';
+    for(let r=0;r<4;r++){for(let c=0;c<4;c++){
+      const cell=document.createElement('div');
+      cell.className='sudoku-cell';
+      if(grid[r][c])cell.classList.add('given');
+      if(c===1)cell.classList.add('thick-right');
+      if(r===1)cell.classList.add('thick-bottom');
+      if(selectedCell&&selectedCell.r===r&&selectedCell.c===c)cell.classList.add('selected-cell');
+      cell.textContent=userGrid[r][c];
+      if(!grid[r][c])cell.onclick=()=>{selectedCell={r,c};renderGrid()};
+      gridEl.appendChild(cell);
+    }}
+  }
+
+  bankEl.innerHTML='';
+  letters.forEach(L=>{
+    const tile=document.createElement('button');
+    tile.className='letter-tile';tile.textContent=L;
+    tile.onclick=()=>{if(selectedCell&&!grid[selectedCell.r][selectedCell.c]){userGrid[selectedCell.r][selectedCell.c]=L;renderGrid()}};
+    bankEl.appendChild(tile);
+  });
+
+  window._sudokuState={userGrid,solution,grid,puzzle:q};
+  renderGrid();updateGameUI();
+}
+
+window.sudokuClear=function(){
+  const s=window._sudokuState;
+  const gridEl=document.getElementById('sudokuGrid');
+  const sel=gridEl.querySelector('.selected-cell');
+  if(sel){
+    const cells=[...gridEl.children];const idx=cells.indexOf(sel);
+    const r=Math.floor(idx/4),c=idx%4;
+    if(!s.grid[r][c])s.userGrid[r][c]='';
+    renderSudoku();
+  }
+};
+
+window.sudokuCheck=function(){
+  const s=window._sudokuState;STATE.totalAttempted++;
+  let correct=true;
+  for(let r=0;r<4;r++)for(let c=0;c<4;c++){if(s.userGrid[r][c]!==s.solution[r][c])correct=false}
+  if(correct){
+    STATE.totalCorrect++;STATE.score+=50;
+    showToast('Perfect! Sudoku solved! +50 ⭐','success');
+    setTimeout(()=>endGame(true),1000);
+  }else{
+    STATE.hearts--;showToast('Not quite right — some cells are wrong!','error');
+    updateGameUI();if(STATE.hearts<=0)setTimeout(()=>endGame(false),800);
+  }
+};
+
+/* ============================================================
+   3) WORD SEARCH
+   ============================================================ */
+function setupSearch(words,rng){
+  const chosen=words.slice(0,6).filter(w=>w.w.length<=8).slice(0,5);
+  if(chosen.length<3){for(let i=0;chosen.length<3;i++)chosen.push(words[i])}
+  const size=10;
+  const{grid:wsGrid,placed}=generateWordSearch(chosen.map(w=>w.w.toUpperCase()),size,rng);
+  STATE.questions=[{grid:wsGrid,words:placed,size}];
+  STATE.questionIndex=0;
+  renderWordSearch();
+}
+
+function generateWordSearch(words,size,rng){
+  const grid=Array.from({length:size},()=>Array(size).fill(''));
+  const placed=[];const dirs=[[0,1],[1,0],[1,1],[0,-1],[-1,0],[-1,-1],[1,-1],[-1,1]];
+  words.sort((a,b)=>b.length-a.length);
+  for(const word of words){
+    let success=false;
+    for(let attempt=0;attempt<100;attempt++){
+      const dir=dirs[Math.floor(rng()*dirs.length)];
+      const startR=Math.floor(rng()*size);const startC=Math.floor(rng()*size);
+      let fits=true;const cells=[];
+      for(let i=0;i<word.length;i++){
+        const r=startR+dir[0]*i,c=startC+dir[1]*i;
+        if(r<0||r>=size||c<0||c>=size){fits=false;break}
+        if(grid[r][c]!==''&&grid[r][c]!==word[i]){fits=false;break}
+        cells.push({r,c,ch:word[i]});
+      }
+      if(fits){cells.forEach(({r,c,ch})=>grid[r][c]=ch);placed.push({word,cells});success=true;break}
+    }
+  }
+  const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for(let r=0;r<size;r++)for(let c=0;c<size;c++){if(!grid[r][c])grid[r][c]=alphabet[Math.floor(rng()*26)]}
+  return{grid,placed};
+}
+
+function renderWordSearch(){
+  const q=STATE.questions[0];const{grid,words:placedWords,size}=q;
+  const content=document.getElementById('gameContent');
+  const actions=document.getElementById('gameActions');
+  let selectedCells=[];let foundWords=new Set();let isSelecting=false;
+
+  content.innerHTML=`
+    <div class="game-prompt">Find all the hidden words!</div>
+    <div class="ws-wrap"><div class="ws-grid" id="wsGrid" style="grid-template-columns:repeat(${size},1fr)"></div></div>
+    <div class="ws-words" id="wsWords"></div>
+  `;
+  actions.innerHTML='';
+
+  function render(){
+    const gridEl=document.getElementById('wsGrid');gridEl.innerHTML='';
+    for(let r=0;r<size;r++){for(let c=0;c<size;c++){
+      const cell=document.createElement('div');cell.className='ws-cell';cell.textContent=grid[r][c];
+      let isFound=false;
+      for(const pw of placedWords){if(foundWords.has(pw.word)&&pw.cells.some(cc=>cc.r===r&&cc.c===c))isFound=true}
+      if(isFound)cell.classList.add('ws-found');
+      if(selectedCells.some(sc=>sc.r===r&&sc.c===c))cell.classList.add('ws-selected');
+      cell.onmousedown=(e)=>{e.preventDefault();isSelecting=true;selectedCells=[{r,c}];render()};
+      cell.onmouseenter=()=>{if(isSelecting){selectedCells.push({r,c});render()}};
+      cell.onmouseup=()=>{isSelecting=false;checkWSSelection()};
+      cell.ontouchstart=(e)=>{e.preventDefault();isSelecting=true;selectedCells=[{r,c}];render()};
+      cell.ontouchend=()=>{isSelecting=false;checkWSSelection()};
+      gridEl.appendChild(cell);
+    }}
+    const wordsEl=document.getElementById('wsWords');wordsEl.innerHTML='';
+    placedWords.forEach(pw=>{
+      const tag=document.createElement('span');tag.className='ws-word';
+      if(foundWords.has(pw.word))tag.classList.add('found');
+      tag.textContent=pw.word;wordsEl.appendChild(tag);
+    });
+  }
+
+  function checkWSSelection(){
+    const selStr=selectedCells.map(sc=>grid[sc.r][sc.c]).join('');
+    const selStrRev=[...selStr].reverse().join('');
+    for(const pw of placedWords){
+      if(!foundWords.has(pw.word)&&(pw.word===selStr||pw.word===selStrRev)){
+        foundWords.add(pw.word);STATE.totalCorrect++;STATE.score+=15;
+        showToast('Found: '+pw.word+' +15 ⭐','success');
+      }
+    }
+    STATE.totalAttempted++;selectedCells=[];render();
+    if(foundWords.size===placedWords.length)setTimeout(()=>endGame(true),800);
+  }
+  render();updateGameUI();
+}
+
+/* ============================================================
+   4) MISSING LETTERS
+   ============================================================ */
+function setupMissing(words,rng){
+  const count=8;
+  STATE.questions=words.slice(0,count).map(item=>{
+    const w=item.w;const blanks=new Set();
+    const numBlanks=Math.max(1,Math.floor(w.length*0.4));
+    const positions=seededShuffle([...Array(w.length).keys()],rng);
+    for(let i=0;i<numBlanks;i++)blanks.add(positions[i]);
+    return{word:w,hint:item.d,category:item.c,blanks};
+  });
+  STATE.questionIndex=0;renderMissingQuestion();
+}
+
+function renderMissingQuestion(){
+  if(STATE.questionIndex>=STATE.questions.length){endGame(true);return}
+  if(STATE.hearts<=0){endGame(false);return}
+  const q=STATE.questions[STATE.questionIndex];
+  const content=document.getElementById('gameContent');
+  const actions=document.getElementById('gameActions');
+  let userLetters={};let currentBlankIdx=0;
+  const blankPositions=[...q.blanks].sort((a,b)=>a-b);
+
+  content.innerHTML=`
+    <div class="game-prompt">
+      <span class="category-badge" style="background:var(--bg-surface);color:var(--orange-primary);border:1px solid var(--orange-primary)">${q.category}</span>
+      <br>Fill in the missing letters
+    </div>
+    <div class="ml-hint">💡 ${q.hint}</div>
+    <div class="ml-word" id="mlWord"></div>
+    <div class="letter-bank" id="mlBank"></div>
+  `;
+  actions.innerHTML=`
+    <button class="btn btn-orange btn-sm" onclick="mlClear()">↩ Clear</button>
+    <button class="btn btn-green" id="mlCheckBtn" onclick="mlCheck()" disabled>Check ✓</button>
+  `;
+
+  function render(){
+    const wordEl=document.getElementById('mlWord');wordEl.innerHTML='';
+    q.word.split('').forEach((ch,i)=>{
+      const el=document.createElement('div');el.className='ml-char';
+      if(q.blanks.has(i)){
+        el.classList.add('blank');
+        if(userLetters[i]){el.textContent=userLetters[i];el.classList.add('filled-blank')}
+        else el.textContent='?';
+        el.onclick=()=>{currentBlankIdx=blankPositions.indexOf(i);render()};
+        if(blankPositions[currentBlankIdx]===i)el.style.boxShadow='0 0 14px var(--yellow-glow)';
+      }else{el.textContent=ch}
+      wordEl.appendChild(el);
+    });
+
+    const bankEl=document.getElementById('mlBank');bankEl.innerHTML='';
+    const needed=blankPositions.map(p=>q.word[p]);
+    const distractors=new Set(needed);
+    const alphabet='abcdefghijklmnopqrstuvwxyz';
+    while(distractors.size<Math.min(needed.length+4,10))distractors.add(alphabet[Math.floor(Math.random()*26)]);
+    [...distractors].sort().forEach(ch=>{
+      const tile=document.createElement('button');tile.className='letter-tile';tile.textContent=ch;
+      tile.onclick=()=>{
+        if(currentBlankIdx<blankPositions.length){
+          userLetters[blankPositions[currentBlankIdx]]=ch;
+          currentBlankIdx++;if(currentBlankIdx>=blankPositions.length)currentBlankIdx=blankPositions.length-1;
+          render();
+          document.getElementById('mlCheckBtn').disabled=!blankPositions.every(p=>userLetters[p]);
+        }
+      };
+      bankEl.appendChild(tile);
+    });
+  }
+
+  window._mlState={q,userLetters,blankPositions};
+  render();updateGameUI();
+}
+
+window.mlClear=function(){window._mlState.userLetters={};renderMissingQuestion()};
+
+window.mlCheck=function(){
+  const s=window._mlState;STATE.totalAttempted++;
+  let correct=true;
+  s.blankPositions.forEach(p=>{if(s.userLetters[p]!==s.q.word[p])correct=false});
+  if(correct){
+    STATE.totalCorrect++;STATE.score+=12;showToast('Correct! +12 ⭐','success');
+    setTimeout(()=>{STATE.questionIndex++;renderMissingQuestion()},800);
+  }else{
+    STATE.hearts--;showToast('Wrong! The word was: '+s.q.word.toUpperCase(),'error');
+    setTimeout(()=>{STATE.questionIndex++;renderMissingQuestion()},1200);
+  }
+  updateGameUI();
+};
+
+/* ============================================================
+   5) WORD MATCH
+   ============================================================ */
+function setupMatch(words,rng){
+  const rounds=[];
+  for(let r=0;r<3;r++){const items=words.slice(r*5,r*5+5);if(items.length>=3)rounds.push(items)}
+  STATE.questions=rounds;STATE.questionIndex=0;renderMatchRound();
+}
+
+function renderMatchRound(){
+  if(STATE.questionIndex>=STATE.questions.length){endGame(true);return}
+  if(STATE.hearts<=0){endGame(false);return}
+  const items=STATE.questions[STATE.questionIndex];
+  const content=document.getElementById('gameContent');
+  const actions=document.getElementById('gameActions');
+  const shuffledDefs=[...items].sort(()=>Math.random()-.5);
+  let selectedWord=null;let selectedDef=null;let matched=new Set();
+
+  content.innerHTML=`
+    <div class="game-prompt">Match each word to its definition<br><small style="color:var(--text-muted)">Round ${STATE.questionIndex+1} of ${STATE.questions.length}</small></div>
+    <div class="match-container" id="matchContainer">
+      <div class="match-col" id="matchWords"></div>
+      <div class="match-col" id="matchDefs"></div>
+    </div>
+  `;
+  actions.innerHTML='';
+
+  function render(){
+    const wordsCol=document.getElementById('matchWords');const defsCol=document.getElementById('matchDefs');
+    wordsCol.innerHTML='';defsCol.innerHTML='';
+    items.forEach((item,i)=>{
+      const el=document.createElement('div');el.className='match-item';
+      el.textContent=item.w.toUpperCase();
+      if(matched.has(i))el.classList.add('match-correct');
+      else if(selectedWord===i)el.classList.add('match-selected');
+      el.onclick=()=>{if(matched.has(i))return;selectedWord=i;render();tryMatch()};
+      wordsCol.appendChild(el);
+    });
+    shuffledDefs.forEach((item,i)=>{
+      const el=document.createElement('div');el.className='match-item';
+      el.innerHTML=`<span class="def-text">${item.d}</span>`;
+      const origIdx=items.indexOf(item);
+      if(matched.has(origIdx))el.classList.add('match-correct');
+      else if(selectedDef===i)el.classList.add('match-selected');
+      el.onclick=()=>{if(matched.has(origIdx))return;selectedDef=i;render();tryMatch()};
+      defsCol.appendChild(el);
+    });
+  }
+
+  function tryMatch(){
+    if(selectedWord!==null&&selectedDef!==null){
+      STATE.totalAttempted++;
+      if(items[selectedWord].w===shuffledDefs[selectedDef].w){
+        matched.add(selectedWord);STATE.totalCorrect++;STATE.score+=8;showToast('Matched! +8 ⭐','success');
+      }else{
+        STATE.hearts--;showToast('Wrong match!','error');updateGameUI();
+        if(STATE.hearts<=0){setTimeout(()=>endGame(false),800);return}
+      }
+      selectedWord=null;selectedDef=null;render();
+      if(matched.size===items.length)setTimeout(()=>{STATE.questionIndex++;renderMatchRound()},800);
+    }
+  }
+  render();updateGameUI();
+}
+
+/* ============================================================
+   KEYBOARD SUPPORT
+   ============================================================ */
+document.addEventListener('keydown',e=>{
+  if(STATE.currentMode==='scramble'){
+    const bank=document.querySelectorAll('#letterBank .letter-tile:not(.selected)');
+    const key=e.key.toLowerCase();
+    for(const tile of bank){if(tile.textContent.toLowerCase()===key){tile.click();break}}
+    if(e.key==='Backspace'){
+      const state=window._scrambleState;
+      if(state&&state.selected.length>0){
+        const last=state.selected.pop();
+        const tiles=document.querySelectorAll('#letterBank .letter-tile');
+        tiles[last.idx]?.classList.remove('selected');
+        const slots=document.getElementById('answerArea')?.querySelectorAll('.answer-slot');
+        if(slots)slots.forEach((s,i)=>{if(i>=state.selected.length){s.textContent='';s.classList.remove('filled')}});
+        document.getElementById('scrambleCheckBtn').disabled=true;
+      }
+    }
+    if(e.key==='Enter')document.getElementById('scrambleCheckBtn')?.click();
+  }
+  if(STATE.currentMode==='sudoku'){
+    const key=e.key.toUpperCase();const s=window._sudokuState;
+    if(s){
+      const gridEl=document.getElementById('sudokuGrid');const sel=gridEl?.querySelector('.selected-cell');
+      if(sel){
+        const cells=[...gridEl.children];const idx=cells.indexOf(sel);
+        const r=Math.floor(idx/4),c=idx%4;
+        const q=STATE.questions[0];
+        if(!s.grid[r][c]&&q.letters.includes(key)){s.userGrid[r][c]=key;renderSudoku()}
+      }
+    }
+  }
+  if(STATE.currentMode==='missing'){
+    const key=e.key.toLowerCase();
+    if(/^[a-z]$/.test(key)){
+      const bank=document.querySelectorAll('#mlBank .letter-tile');
+      for(const tile of bank){if(tile.textContent.toLowerCase()===key){tile.click();break}}
+    }
+    if(e.key==='Enter')document.getElementById('mlCheckBtn')?.click();
+  }
+});
+
+</script>
+</body>
+</html>
